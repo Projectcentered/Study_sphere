@@ -1,19 +1,36 @@
-export const FIXED_TOPICS = [
+export const TOPICS = [
   "JavaScript",
   "Python",
+  "Java",
+  "C/C++",
   "DSA",
   "Web Development",
+  "SQL and Databases",
+  "Machine Learning",
   "Other",
 ] as const;
+export type Topic = (typeof TOPICS)[number];
+// Backward compatibility alias
+export const FIXED_TOPICS = TOPICS;
+export type FixedTopic = Topic;
 
-export type FixedTopic = (typeof FIXED_TOPICS)[number];
+export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
+export type Level = (typeof LEVELS)[number];
+// Backward compatibility alias
+export const SKILL_LEVELS = LEVELS;
+export type SkillLevel = Level;
 
-export const SKILL_LEVELS = ["beginner", "intermediate", "advanced"] as const;
-export type SkillLevel = (typeof SKILL_LEVELS)[number];
-
-export const TIME_SLOTS = ["morning", "afternoon", "evening", "night"] as const;
-export type TimeSlot = (typeof TIME_SLOTS)[number];
-
+export const DAYS = [
+  "mon",
+  "tue",
+  "wed",
+  "thu",
+  "fri",
+  "sat",
+  "sun",
+] as const;
+export type Day = (typeof DAYS)[number];
+// Backward compatibility alias
 export const DAYS_OF_WEEK = [
   "Monday",
   "Tuesday",
@@ -25,13 +42,29 @@ export const DAYS_OF_WEEK = [
 ] as const;
 export type DayOfWeek = (typeof DAYS_OF_WEEK)[number];
 
+export const SLOTS = ["morning", "afternoon", "evening", "night"] as const;
+export type Slot = (typeof SLOTS)[number];
+// Backward compatibility alias
+export const TIME_SLOTS = SLOTS;
+export type TimeSlot = Slot;
+
+export const GOALS = [
+  "skill",
+  "exam",
+  "college_subject",
+  "other",
+] as const;
+export type Goal = (typeof GOALS)[number];
 export const STUDY_GOALS = [
   { value: "skill", label: "Learn a skill" },
   { value: "exam", label: "Prepare for an exam" },
   { value: "college_subject", label: "A college subject" },
   { value: "other", label: "Other" },
 ] as const;
-export type StudyGoalValue = (typeof STUDY_GOALS)[number]["value"];
+export type StudyGoalValue = Goal;
+
+export const MAX_REQUESTS_PER_DAY = 10;
+export const MAX_MESSAGE_WORDS = 40;
 
 export const USER_ROLES = ["student", "admin"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
@@ -47,3 +80,11 @@ export type ScheduleStatus = (typeof SCHEDULE_STATUSES)[number];
 
 export const REPORT_STATUSES = ["open", "reviewed"] as const;
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
+
+export const MATCH_BUCKETS = {
+  GREAT: "Great Match",
+  GOOD: "Good Match",
+  FAIR: "Fair Match",
+  LOW: "Low Match",
+} as const;
+export type MatchBucket = (typeof MATCH_BUCKETS)[keyof typeof MATCH_BUCKETS];

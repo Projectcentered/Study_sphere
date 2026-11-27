@@ -1,18 +1,34 @@
 import type { ObjectId } from "mongodb";
 import type {
+  Topic,
+  Level,
+  Day,
+  Slot,
+  Goal,
   UserRole,
   UserStatus,
-  SkillLevel,
-  DayOfWeek,
-  TimeSlot,
-  StudyGoalValue,
   RequestStatus,
   ScheduleStatus,
   ReportStatus,
+  MatchBucket,
 } from "@/lib/constants";
 
+export type {
+  Topic,
+  Level,
+  Day,
+  Slot,
+  Goal,
+  UserRole,
+  UserStatus,
+  RequestStatus,
+  ScheduleStatus,
+  ReportStatus,
+  MatchBucket,
+};
+
 export interface User {
-  _id: ObjectId;
+  _id: ObjectId | string;
   name: string;
   email: string;
   emailVerified: boolean;
@@ -24,33 +40,33 @@ export interface User {
 }
 
 export interface TopicItem {
-  topic: string;
-  level: SkillLevel;
-  studyingSince: Date;
+  topic: Topic | string;
+  level: Level;
+  studyingSince: Date | string | number;
 }
 
 export interface AvailabilitySlot {
-  day: DayOfWeek;
-  slot: TimeSlot;
+  day: Day | string;
+  slot: Slot | string;
 }
 
 export interface Profile {
-  _id?: ObjectId;
-  userId: ObjectId;
+  _id?: ObjectId | string;
+  userId: ObjectId | string;
   institution?: string;
   topics: TopicItem[];
   availability: AvailabilitySlot[];
-  goal: StudyGoalValue;
-  bio: string;
+  goal: Goal | string;
+  bio?: string;
   profileComplete: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
 export interface StudyRequest {
-  _id?: ObjectId;
-  fromUserId: ObjectId;
-  toUserId: ObjectId;
+  _id?: ObjectId | string;
+  fromUserId: ObjectId | string;
+  toUserId: ObjectId | string;
   topic: string;
   message: string;
   status: RequestStatus;
@@ -60,50 +76,57 @@ export interface StudyRequest {
 }
 
 export interface Message {
-  _id?: ObjectId;
-  requestId: ObjectId;
-  senderId: ObjectId;
+  _id?: ObjectId | string;
+  requestId: ObjectId | string;
+  senderId: ObjectId | string;
   text: string;
   createdAt: Date;
 }
 
 export interface Schedule {
-  _id?: ObjectId;
-  requestId: ObjectId;
-  proposedBy: ObjectId;
+  _id?: ObjectId | string;
+  requestId: ObjectId | string;
+  proposedBy: ObjectId | string;
   startsAt: Date;
   repeatWeekly: boolean;
   reminderSentAt?: Date;
+  nextStartsAt?: Date;
   status: ScheduleStatus;
   createdAt?: Date;
 }
 
 export interface Report {
-  _id?: ObjectId;
-  reporterId: ObjectId;
-  reportedUserId: ObjectId;
+  _id?: ObjectId | string;
+  reporterId: ObjectId | string;
+  reportedUserId: ObjectId | string;
   reason: string;
   status: ReportStatus;
   createdAt: Date;
 }
 
 export interface Block {
-  _id?: ObjectId;
-  blockerId: ObjectId;
-  blockedId: ObjectId;
+  _id?: ObjectId | string;
+  blockerId: ObjectId | string;
+  blockedId: ObjectId | string;
   createdAt: Date;
 }
 
-export type MatchBucket = "Great Match" | "Good Match" | "Fair Match" | "Low Match";
+export interface MatchBreakdown {
+  topicPoints: number;
+  levelPoints: number;
+  daysPoints: number;
+  availabilityPoints: number;
+  goalPoints: number;
+  bestSharedTopic?: string;
+  sharedTopicsCount: number;
+  sharedSlotsCount: number;
+  daysDifference?: number;
+}
 
-export interface MatchScoreBreakdown {
-  total: number;
-  topicScore: number;
-  levelScore: number;
-  daysScore: number;
-  availabilityScore: number;
-  goalScore: number;
+export interface MatchResult {
+  score: number;
   bucket: MatchBucket;
+  breakdown: MatchBreakdown;
 }
 
 export interface Session {
