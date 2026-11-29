@@ -93,6 +93,7 @@ export async function GET(req: NextRequest) {
             id: 1,
             name: 1,
             email: 1,
+            isDemo: 1,
           },
         }
       )
@@ -112,25 +113,28 @@ export async function GET(req: NextRequest) {
               id: 1,
               name: 1,
               email: 1,
+              isDemo: 1,
             },
           }
         )
         .toArray();
     }
 
-    const validUserMap = new Map<string, { id: string; name: string }>();
+    const validUserMap = new Map<string, { id: string; name: string; isDemo?: boolean }>();
     for (const u of eligibleUsers) {
       const idStr = u._id ? u._id.toString() : (u.id as string);
       if (idStr && !excludedUserIds.has(idStr)) {
         validUserMap.set(idStr, {
           id: idStr,
           name: u.name || "Student",
+          isDemo: Boolean(u.isDemo),
         });
       }
       if (u.id && typeof u.id === "string" && !excludedUserIds.has(u.id)) {
         validUserMap.set(u.id, {
           id: u.id,
           name: u.name || "Student",
+          isDemo: Boolean(u.isDemo),
         });
       }
     }
@@ -159,7 +163,7 @@ export async function GET(req: NextRequest) {
     // 5. Match and filter candidates
     interface PeerMatchItem {
       profile: Profile;
-      user: { id: string; name: string };
+      user: { id: string; name: string; isDemo?: boolean };
       match: NonNullable<ReturnType<typeof computeStudyMatch>>;
     }
 

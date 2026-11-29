@@ -6,7 +6,10 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "seed": "node scripts/seed.mjs",
+    "seed:clear": "node scripts/seed-clear.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -35,6 +35,7 @@ export interface User {
   role: UserRole;
   dateOfBirth: Date;
   status: UserStatus;
+  isDemo?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -59,6 +60,7 @@ export interface Profile {
   goal: Goal | string;
   bio?: string;
   profileComplete: boolean;
+  isDemo?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -71,6 +73,7 @@ export interface StudyRequest {
   message: string;
   status: RequestStatus;
   matchScore: number;
+  isDemo?: boolean;
   createdAt: Date;
   respondedAt?: Date;
 }
@@ -80,6 +83,7 @@ export interface Message {
   requestId: ObjectId | string;
   senderId: ObjectId | string;
   text: string;
+  isDemo?: boolean;
   createdAt: Date;
 }
 
@@ -92,6 +96,7 @@ export interface Schedule {
   reminderSentAt?: Date;
   nextStartsAt?: Date;
   status: ScheduleStatus;
+  isDemo?: boolean;
   createdAt?: Date;
 }
 

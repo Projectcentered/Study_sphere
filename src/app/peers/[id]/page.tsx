@@ -101,7 +101,7 @@ async function PeerDetailContent({ params }: { params: Promise<{ id: string }> }
       status: "active",
       emailVerified: true,
     },
-    { projection: { _id: 1, id: 1, name: 1 } }
+    { projection: { _id: 1, id: 1, name: 1, isDemo: 1 } }
   );
 
   if (!peerUser && hasUserColl) {
@@ -111,7 +111,7 @@ async function PeerDetailContent({ params }: { params: Promise<{ id: string }> }
         status: "active",
         emailVerified: true,
       },
-      { projection: { _id: 1, id: 1, name: 1 } }
+      { projection: { _id: 1, id: 1, name: 1, isDemo: 1 } }
     );
   }
 
@@ -226,6 +226,14 @@ async function PeerDetailContent({ params }: { params: Promise<{ id: string }> }
                           <CheckCircle2 className="w-3 h-3" />
                           Verified
                         </Badge>
+                        {(Boolean((peerUser as { isDemo?: boolean }).isDemo) || Boolean(peerProfile.isDemo)) && (
+                          <Badge
+                            variant="secondary"
+                            className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs gap-1 font-mono"
+                          >
+                            Demo
+                          </Badge>
+                        )}
                       </div>
 
                       {peerProfile.institution ? (

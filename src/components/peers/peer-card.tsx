@@ -27,6 +27,7 @@ export interface PeerItemData {
   user: {
     id: string;
     name: string;
+    isDemo?: boolean;
   };
   match: MatchResult;
 }
@@ -89,9 +90,16 @@ export function PeerCard({ peer, index = 0 }: PeerCardProps) {
             <div className="flex items-center gap-3 min-w-0">
               <AvatarInitials name={user.name} size="md" className="shrink-0" />
               <div className="min-w-0">
-                <h3 className="font-heading font-bold text-base text-foreground truncate">
-                  {user.name}
-                </h3>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="font-heading font-bold text-base text-foreground truncate">
+                    {user.name}
+                  </h3>
+                  {(user.isDemo || profile.isDemo) && (
+                    <span className="shrink-0 rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400">
+                      Demo
+                    </span>
+                  )}
+                </div>
                 {profile.institution ? (
                   <p className="text-xs text-muted-foreground truncate flex items-center gap-1 mt-0.5">
                     <Building2 className="w-3 h-3 shrink-0 text-muted-foreground/70" />

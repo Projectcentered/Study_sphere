@@ -6,7 +6,14 @@ import type { Schedule } from "@/types";
 
 export async function POST(req: NextRequest) {
   try {
-    await requireAdmin({ isApi: true, headers: req.headers });
+    const authHeader = req.headers.get("authorization");
+    const cronSecret = process.env.CRON_SECRET;
+    const isCronAuthorized =
+      cronSecret && authHeader === `Bearer ${cronSecret}`;
+
+    if (!isCronAuthorized) {
+      await requireAdmin({ isApi: true, headers: req.headers });
+    }
 
     const db = await getDb();
     const now = new Date();
