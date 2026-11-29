@@ -1,5 +1,9 @@
 import { MongoClient, ObjectId } from "mongodb";
 
+try {
+  process.loadEnvFile(".env");
+} catch {}
+
 // Safety check: Refuse to seed in production without explicit SEED_ALLOW=true
 if (process.env.NODE_ENV === "production" && process.env.SEED_ALLOW !== "true") {
   console.error("ERROR: Refusing to seed demo data in production environment unless SEED_ALLOW=true is set.");

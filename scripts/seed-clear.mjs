@@ -1,5 +1,9 @@
 import { MongoClient } from "mongodb";
 
+try {
+  process.loadEnvFile(".env");
+} catch {}
+
 const uri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/studysphere";
 
 async function main() {
