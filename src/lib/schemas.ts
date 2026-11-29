@@ -72,7 +72,10 @@ export const studyRequestSchema = studyRequestInputSchema.extend({
 
 export const messageInputSchema = z.object({
   requestId: z.string().min(1, "Request ID is required"),
-  text: z.string().min(1, "Message text is required").max(2000),
+  text: z
+    .string()
+    .min(1, "Message text is required")
+    .max(1000, "Message cannot exceed 1000 characters"),
 });
 
 export const messageSchema = messageInputSchema.extend({
@@ -103,6 +106,12 @@ export const reportSchema = reportInputSchema.extend({
   reporterId: z.union([z.string(), z.any()]),
   status: z.enum(REPORT_STATUSES),
   createdAt: z.date(),
+});
+
+export const requestResponseSchema = z.object({
+  status: z.enum(["accepted", "declined"], {
+    message: "Status must be either accepted or declined",
+  }),
 });
 
 export const blockInputSchema = z.object({

@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Users, Calendar, ArrowRight, ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
+import { Users, Calendar, ArrowRight, ShieldCheck, CheckCircle2, AlertCircle, MessageSquare, Inbox } from "lucide-react";
 import type { Profile } from "@/types";
 
 async function DashboardContent() {
@@ -73,7 +73,19 @@ async function DashboardContent() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/chat">
+              <Button variant="outline" className="gap-2">
+                <MessageSquare className="size-4" />
+                Study Chats
+              </Button>
+            </Link>
+            <Link href="/dashboard/requests">
+              <Button variant="outline" className="gap-2">
+                <Inbox className="size-4" />
+                Requests
+              </Button>
+            </Link>
             <Link href="/peers">
               <Button className="primary-glow">
                 <Users className="size-4 mr-2" />

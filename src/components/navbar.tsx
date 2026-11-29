@@ -11,6 +11,7 @@ import {
   LogOut,
   Shield,
   BookOpen,
+  MessageSquare,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useSession, signOut } from "@/lib/auth-client";
@@ -37,6 +38,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/peers", label: "Find Peers", icon: Users },
+  { href: "/chat", label: "Chat", icon: MessageSquare },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
 ];
 
@@ -154,6 +156,16 @@ export function Navbar() {
                   >
                     <Users className="size-4 text-muted-foreground" />
                     Find Peers
+                  </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="p-0">
+                  <Link
+                    href="/chat"
+                    className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-sm hover:bg-muted font-medium transition-colors cursor-pointer"
+                  >
+                    <MessageSquare className="size-4 text-muted-foreground" />
+                    Study Chats
                   </Link>
                 </DropdownMenuItem>
 
