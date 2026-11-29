@@ -159,7 +159,7 @@ export function Navbar() {
 
                 <DropdownMenuItem className="p-0">
                   <Link
-                    href="/onboarding"
+                    href="/dashboard/profile"
                     className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-sm hover:bg-muted font-medium transition-colors cursor-pointer"
                   >
                     <BookOpen className="size-4 text-muted-foreground" />
@@ -281,6 +281,21 @@ export function Navbar() {
                       </Link>
                     );
                   })}
+                  {user && (
+                    <Link
+                      href="/dashboard/profile"
+                      onClick={() => setIsOpen(false)}
+                      className={cn(
+                        "flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-medium min-h-[44px] transition-colors",
+                        pathname === "/dashboard/profile"
+                          ? "text-primary bg-primary/10 font-semibold"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                      )}
+                    >
+                      <BookOpen className="size-5" />
+                      Study Profile
+                    </Link>
+                  )}
                 </nav>
               </div>
 
