@@ -24,6 +24,7 @@ import { MatchBadge } from "@/components/shared/match-badge";
 import { TopicChip } from "@/components/shared/topic-chip";
 import { LevelPill } from "@/components/shared/level-pill";
 import { PeerActionMenu } from "@/components/safety/peer-action-menu";
+import { SendRequestDialog } from "@/components/requests/send-request-dialog";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -340,12 +341,24 @@ async function PeerDetailContent({ params }: { params: Promise<{ id: string }> }
 
                 {/* Study Request CTA */}
                 <div className="pt-6 border-t border-border/60 space-y-3">
-                  <Button
-                    className="w-full h-12 rounded-xl text-sm font-semibold bg-primary hover:bg-primary-hover text-primary-foreground shadow-md hover:shadow-orange-500/20 flex items-center justify-center gap-2"
-                  >
-                    <Send className="w-4 h-4" />
-                    Send study request
-                  </Button>
+                  <SendRequestDialog
+                    targetUser={{ id: peerId, name: peerName }}
+                    sharedTopics={currentProfile.topics
+                      .filter((ct) =>
+                        peerProfile.topics?.some(
+                          (pt) => pt.topic.toLowerCase().trim() === ct.topic.toLowerCase().trim()
+                        )
+                      )
+                      .map((t) => t.topic)}
+                    trigger={
+                      <Button
+                        className="w-full h-12 rounded-xl text-sm font-semibold bg-primary hover:bg-primary-hover text-primary-foreground shadow-md hover:shadow-orange-500/20 flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <Send className="w-4 h-4" />
+                        Send study request
+                      </Button>
+                    }
+                  />
                   <p className="text-xs text-center text-muted-foreground flex items-center justify-center gap-1">
                     <Info className="w-3.5 h-3.5 text-muted-foreground" />
                     Private 1-on-1 chat unlocks once {peerName} accepts your request.
