@@ -1,3 +1,4 @@
+import * as React from "react";
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -41,7 +42,9 @@ export default function RootLayout({
         <ThemeProvider>
           <TooltipProvider>
             <div className="flex flex-col min-h-screen">
-              <Navbar />
+              <React.Suspense fallback={<div className="h-16 w-full border-b border-border/80 bg-background/80" />}>
+                <Navbar />
+              </React.Suspense>
               <div className="flex-1 flex flex-col">{children}</div>
               <Footer />
             </div>

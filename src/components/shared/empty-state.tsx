@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
 interface EmptyStateProps extends React.ComponentProps<"div"> {
   icon: LucideIcon;
   title: string;
-  text: string;
+  text?: string;
+  description?: string;
   action?: React.ReactNode;
 }
 
@@ -13,10 +14,12 @@ export function EmptyState({
   icon: Icon,
   title,
   text,
+  description,
   action,
   className,
   ...props
 }: EmptyStateProps) {
+  const content = text || description || "";
   return (
     <div
       className={cn(
@@ -32,7 +35,7 @@ export function EmptyState({
         {title}
       </h3>
       <p className="text-sm text-muted-foreground max-w-sm mb-6 leading-relaxed">
-        {text}
+        {content}
       </p>
       {action && <div>{action}</div>}
     </div>
