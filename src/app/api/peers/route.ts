@@ -92,7 +92,6 @@ export async function GET(req: NextRequest) {
             _id: 1,
             id: 1,
             name: 1,
-            email: 1,
             isDemo: 1,
           },
         }
@@ -112,7 +111,6 @@ export async function GET(req: NextRequest) {
               _id: 1,
               id: 1,
               name: 1,
-              email: 1,
               isDemo: 1,
             },
           }
