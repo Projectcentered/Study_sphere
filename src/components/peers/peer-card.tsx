@@ -3,13 +3,22 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { Clock, Calendar, ArrowRight, Building2 } from "lucide-react";
+import { Clock, Calendar, ArrowRight, Building2, MoreVertical, Flag, Ban } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { AvatarInitials } from "@/components/shared/avatar-initials";
 import { MatchBadge } from "@/components/shared/match-badge";
 import { TopicChip } from "@/components/shared/topic-chip";
 import { LevelPill } from "@/components/shared/level-pill";
+import { ReportDialog } from "@/components/safety/report-dialog";
+import { BlockDialog } from "@/components/safety/block-dialog";
 import { formatAvailabilitySummary } from "@/lib/format-availability";
 import type { Profile, MatchResult } from "@/types";
 
@@ -30,6 +39,13 @@ interface PeerCardProps {
 export function PeerCard({ peer, index = 0 }: PeerCardProps) {
   const prefersReduced = useReducedMotion();
   const { user, profile, match } = peer;
+  const [reportOpen, setReportOpen] = React.useState(false);
+  const [blockOpen, setBlockOpen] = React.useState(false);
+  const [isBlocked, setIsBlocked] = React.useState(false);
+
+  if (isBlocked) {
+    return null;
+  }
 
   // Find the best shared topic item to show level & days studying
   const bestTopicName = match.breakdown.bestSharedTopic || profile.topics?.[0]?.topic;
@@ -89,8 +105,39 @@ export function PeerCard({ peer, index = 0 }: PeerCardProps) {
               </div>
             </div>
 
-            <div className="shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <MatchBadge score={match.score} bucket={match.bucket} size="sm" />
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-7 rounded-lg text-muted-foreground hover:text-foreground"
+                      aria-label="Peer options"
+                    >
+                      <MoreVertical className="size-3.5" />
+                    </Button>
+                  }
+                />
+                <DropdownMenuContent align="end" className="w-40 rounded-xl p-1">
+                  <DropdownMenuItem
+                    onClick={() => setReportOpen(true)}
+                    className="gap-2 text-xs cursor-pointer"
+                  >
+                    <Flag className="size-3.5 text-amber-500" />
+                    Report Peer
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={() => setBlockOpen(true)}
+                    className="gap-2 text-xs text-destructive focus:text-destructive cursor-pointer"
+                  >
+                    <Ban className="size-3.5 text-destructive" />
+                    Block Peer
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
 
@@ -149,6 +196,19 @@ export function PeerCard({ peer, index = 0 }: PeerCardProps) {
             </Button>
           </Link>
         </div>
+
+        {/* Safety Dialogs */}
+        <ReportDialog
+          targetUser={{ id: user.id, name: user.name }}
+          open={reportOpen}
+          onOpenChange={setReportOpen}
+        />
+        <BlockDialog
+          targetUser={{ id: user.id, name: user.name }}
+          open={blockOpen}
+          onOpenChange={setBlockOpen}
+          onBlocked={() => setIsBlocked(true)}
+        />
       </Card>
     </motion.div>
   );

@@ -100,7 +100,10 @@ export interface Report {
   reporterId: ObjectId | string;
   reportedUserId: ObjectId | string;
   reason: string;
+  details?: string;
   status: ReportStatus;
+  reviewedBy?: ObjectId | string;
+  reviewedAt?: Date;
   createdAt: Date;
 }
 

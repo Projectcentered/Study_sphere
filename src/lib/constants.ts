@@ -81,6 +81,25 @@ export type ScheduleStatus = (typeof SCHEDULE_STATUSES)[number];
 export const REPORT_STATUSES = ["open", "reviewed"] as const;
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
 
+export const REPORT_REASONS = [
+  { value: "harassment", label: "Harassment or Bullying" },
+  { value: "inappropriate_content", label: "Inappropriate or Offensive Content" },
+  { value: "spam", label: "Spam or Commercial Solicitation" },
+  { value: "fake_profile", label: "Fake Profile or Impersonation" },
+  { value: "underage", label: "User Appears Under 18" },
+  { value: "other", label: "Other Rule Violation" },
+] as const;
+
+export const REPORT_REASON_VALUES = [
+  "harassment",
+  "inappropriate_content",
+  "spam",
+  "fake_profile",
+  "underage",
+  "other",
+] as const;
+export type ReportReason = (typeof REPORT_REASON_VALUES)[number];
+
 export const MATCH_BUCKETS = {
   GREAT: "Great Match",
   GOOD: "Good Match",

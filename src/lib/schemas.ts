@@ -8,6 +8,7 @@ import {
   REQUEST_STATUSES,
   SCHEDULE_STATUSES,
   REPORT_STATUSES,
+  REPORT_REASON_VALUES,
 } from "./constants";
 
 export const topicItemSchema = z.object({
@@ -99,12 +100,21 @@ export const scheduleSchema = scheduleInputSchema.extend({
 
 export const reportInputSchema = z.object({
   reportedUserId: z.string().min(1, "Reported user ID is required"),
-  reason: z.string().min(5, "Reason must be at least 5 characters").max(1000),
+  reason: z.enum(REPORT_REASON_VALUES, {
+    message: "Please select a valid report reason",
+  }),
+  details: z
+    .string()
+    .max(500, "Details cannot exceed 500 characters")
+    .optional()
+    .default(""),
 });
 
 export const reportSchema = reportInputSchema.extend({
   reporterId: z.union([z.string(), z.any()]),
   status: z.enum(REPORT_STATUSES),
+  reviewedBy: z.string().optional(),
+  reviewedAt: z.date().optional(),
   createdAt: z.date(),
 });
 

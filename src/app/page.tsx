@@ -407,6 +407,21 @@ export default function HomePage() {
           </Link>
         </PageContainer>
       </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border/60 bg-card/40 py-8 px-4 sm:px-6">
+        <PageContainer size="lg" className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <p>© 2026 StudySphere. A student learning project.</p>
+          <div className="flex items-center gap-6">
+            <Link href="/guidelines" className="hover:text-foreground transition-colors">
+              Community Guidelines
+            </Link>
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
+              Privacy Notice
+            </Link>
+          </div>
+        </PageContainer>
+      </footer>
     </main>
   );
 }

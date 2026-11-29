@@ -23,6 +23,7 @@ import { AvatarInitials } from "@/components/shared/avatar-initials";
 import { MatchBadge } from "@/components/shared/match-badge";
 import { TopicChip } from "@/components/shared/topic-chip";
 import { LevelPill } from "@/components/shared/level-pill";
+import { PeerActionMenu } from "@/components/safety/peer-action-menu";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -237,7 +238,10 @@ async function PeerDetailContent({ params }: { params: Promise<{ id: string }> }
                     </div>
                   </div>
 
-                  <MatchBadge score={match.score} bucket={match.bucket} />
+                  <div className="flex items-center gap-2">
+                    <MatchBadge score={match.score} bucket={match.bucket} />
+                    <PeerActionMenu targetUser={{ id: peerId, name: peerName }} />
+                  </div>
                 </div>
 
                 {/* Bio */}

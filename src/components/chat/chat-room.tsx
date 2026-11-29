@@ -35,6 +35,8 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { AvatarInitials } from "@/components/shared/avatar-initials";
+import { ReportDialog } from "@/components/safety/report-dialog";
+import { BlockDialog } from "@/components/safety/block-dialog";
 import { usePolling } from "@/hooks/use-polling";
 import { cn } from "@/lib/utils";
 
@@ -93,7 +95,8 @@ export function ChatRoom({ requestId }: ChatRoomProps) {
   const [inputText, setInputText] = React.useState("");
   const [isLoading, setIsLoading] = React.useState(true);
   const [scheduleModalOpen, setScheduleModalOpen] = React.useState(false);
-  const [safetyModal, setSafetyModal] = React.useState<"report" | "block" | null>(null);
+  const [reportModalOpen, setReportModalOpen] = React.useState(false);
+  const [blockModalOpen, setBlockModalOpen] = React.useState(false);
 
   const containerRef = React.useRef<HTMLDivElement>(null);
   const isNearBottomRef = React.useRef(true);
@@ -337,7 +340,7 @@ export function ChatRoom({ requestId }: ChatRoomProps) {
             />
             <DropdownMenuContent align="end" className="w-48 rounded-xl p-1.5">
               <DropdownMenuItem
-                onClick={() => setSafetyModal("report")}
+                onClick={() => setReportModalOpen(true)}
                 className="gap-2 text-sm text-foreground cursor-pointer"
               >
                 <Flag className="size-4 text-amber-500" />
@@ -345,7 +348,7 @@ export function ChatRoom({ requestId }: ChatRoomProps) {
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                onClick={() => setSafetyModal("block")}
+                onClick={() => setBlockModalOpen(true)}
                 className="gap-2 text-sm text-destructive focus:text-destructive cursor-pointer"
               >
                 <Ban className="size-4 text-destructive" />
@@ -523,56 +526,24 @@ export function ChatRoom({ requestId }: ChatRoomProps) {
         </DialogContent>
       </Dialog>
 
-      {/* Safety Modal (Report & Block Preview for Section 4.7) */}
-      <Dialog
-        open={safetyModal !== null}
-        onOpenChange={(open) => !open && setSafetyModal(null)}
-      >
-        <DialogContent className="rounded-2xl max-w-md">
-          <DialogHeader>
-            <div className="size-11 rounded-xl bg-destructive/10 text-destructive flex items-center justify-center mb-2">
-              {safetyModal === "report" ? (
-                <Flag className="size-6" />
-              ) : (
-                <Ban className="size-6" />
-              )}
-            </div>
-            <DialogTitle className="font-heading font-bold text-xl">
-              {safetyModal === "report"
-                ? `Report ${peer?.name || "User"}`
-                : `Block ${peer?.name || "User"}`}
-            </DialogTitle>
-            <DialogDescription className="text-sm text-muted-foreground pt-1.5 leading-relaxed">
-              {safetyModal === "report"
-                ? "User reporting and administrative moderation will be wired up in the Safety section (PRD Section 4.7). All reports are reviewed by admins."
-                : "Blocking prevents any further messages, study requests, or peer matching between you and this user. This will be wired up in the Safety section (PRD Section 4.7)."}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter className="pt-2 flex gap-2">
-            <Button
-              variant="outline"
-              onClick={() => setSafetyModal(null)}
-              className="rounded-xl"
-            >
-              Cancel
-            </Button>
-            <Button
-              variant={safetyModal === "block" ? "destructive" : "default"}
-              onClick={() => {
-                toast.success(
-                  safetyModal === "report"
-                    ? "Report recorded for safety review."
-                    : "Block registered. You will not see this peer again."
-                );
-                setSafetyModal(null);
-              }}
-              className="rounded-xl font-bold"
-            >
-              Confirm {safetyModal === "report" ? "Report" : "Block"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {/* Safety Dialogs */}
+      {peer && (
+        <>
+          <ReportDialog
+            targetUser={{ id: peer.id, name: peer.name }}
+            open={reportModalOpen}
+            onOpenChange={setReportModalOpen}
+          />
+          <BlockDialog
+            targetUser={{ id: peer.id, name: peer.name }}
+            open={blockModalOpen}
+            onOpenChange={setBlockModalOpen}
+            onBlocked={() => {
+              router.push("/chat");
+            }}
+          />
+        </>
+      )}
     </div>
   );
 }

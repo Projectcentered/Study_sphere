@@ -12,6 +12,7 @@ import {
   Shield,
   BookOpen,
   MessageSquare,
+  Settings,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useSession, signOut } from "@/lib/auth-client";
@@ -176,6 +177,16 @@ export function Navbar() {
                   >
                     <BookOpen className="size-4 text-muted-foreground" />
                     Study Profile
+                  </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="p-0">
+                  <Link
+                    href="/dashboard/settings"
+                    className="flex items-center gap-2.5 w-full px-2.5 py-2 rounded-lg text-sm hover:bg-muted font-medium transition-colors cursor-pointer"
+                  >
+                    <Settings className="size-4 text-muted-foreground" />
+                    Account Settings
                   </Link>
                 </DropdownMenuItem>
 

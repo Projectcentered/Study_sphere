@@ -69,6 +69,8 @@ export async function ensureIndexes(dbInstance?: Db): Promise<void> {
         targetDb.collection("schedules").createIndex({ requestId: 1 }),
         targetDb.collection("schedules").createIndex({ nextStartsAt: 1 }),
         targetDb.collection("reports").createIndex({ status: 1, createdAt: 1 }),
+        targetDb.collection("rate_limits").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+        targetDb.collection("rate_limits").createIndex({ key: 1 }, { unique: true }),
       ]);
     } catch (err) {
       // Allow index creation error logging without crashing process if already existing or in memory test
