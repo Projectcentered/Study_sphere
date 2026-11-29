@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import {
   BookOpen,
   Search,
@@ -32,17 +31,6 @@ import {
 } from "@/components/ui/accordion";
 
 export default function HomePage() {
-  const prefersReduced = useReducedMotion();
-
-  const fadeIn = {
-    hidden: { opacity: 0, y: prefersReduced ? 0 : 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.28, ease: "easeOut" as const },
-    },
-  };
-
   return (
     <main className="w-full overflow-hidden">
       {/* 1. HERO SECTION */}
@@ -56,44 +44,24 @@ export default function HomePage() {
         </div>
 
         <PageContainer className="text-center max-w-4xl mx-auto flex flex-col items-center">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeIn}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium mb-6"
-          >
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium mb-6 animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Built for 18+ college & skill learners</span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial="hidden"
-            animate="visible"
-            variants={fadeIn}
-            className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.08] text-foreground mb-6"
-          >
+          <h1 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.08] text-foreground mb-6 animate-in fade-in slide-in-from-bottom-3 duration-300 motion-reduce:animate-none">
             Stop studying alone. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
               Find your study partner.
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial="hidden"
-            animate="visible"
-            variants={fadeIn}
-            className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed mb-8"
-          >
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed mb-8 animate-in fade-in slide-in-from-bottom-4 duration-300 motion-reduce:animate-none">
             Match with peers learning the exact same skills at your level. Set your
             schedule, compare free time, and study together consistently.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeIn}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto"
-          >
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto animate-in fade-in slide-in-from-bottom-4 duration-300 motion-reduce:animate-none">
             <Link href="/sign-up">
               <Button
                 size="lg"
@@ -112,7 +80,7 @@ export default function HomePage() {
                 See how it works
               </Button>
             </a>
-          </motion.div>
+          </div>
         </PageContainer>
       </section>
 
