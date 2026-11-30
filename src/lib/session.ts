@@ -14,13 +14,20 @@ export class AuthError extends Error {
 }
 
 export async function getSession(customHeaders?: Headers) {
+  const rawHeaders = customHeaders || (await headers());
   try {
-    const reqHeaders = customHeaders || (await headers());
+    // Convert Next.js ReadonlyHeaders to a standard Headers instance for Better Auth
+    const reqHeaders = new Headers(rawHeaders);
     const session = await auth.api.getSession({
       headers: reqHeaders,
     });
     return session;
-  } catch {
+  } catch (error) {
+    // Never swallow Next.js internal prerender/redirect/dynamic bailout signals
+    if (error && typeof error === "object" && "digest" in error) {
+      throw error;
+    }
+    console.error("getSession error:", error);
     return null;
   }
 }

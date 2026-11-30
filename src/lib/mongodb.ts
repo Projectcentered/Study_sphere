@@ -14,7 +14,7 @@ export function getMongoClient(uriOverride?: string): MongoClient {
     );
   }
 
-  if (process.env.NODE_ENV === "development") {
+  if (!uriOverride) {
     if (!global._mongoClient) {
       global._mongoClient = new MongoClient(uri);
     }
