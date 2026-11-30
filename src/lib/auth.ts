@@ -194,6 +194,18 @@ export const auth = new Proxy({} as ReturnType<typeof createAuthInstance>, {
     }
     return val;
   },
+  has(_target, prop) {
+    const instance = getAuth();
+    return prop in instance;
+  },
+  ownKeys(_target) {
+    const instance = getAuth();
+    return Reflect.ownKeys(instance);
+  },
+  getOwnPropertyDescriptor(_target, prop) {
+    const instance = getAuth();
+    return Reflect.getOwnPropertyDescriptor(instance, prop);
+  },
 });
 
 export type Auth = typeof auth;
