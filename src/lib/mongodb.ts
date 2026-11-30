@@ -31,16 +31,11 @@ export function getMongoClientPromise(): Promise<MongoClient> {
     );
   }
 
-  if (process.env.NODE_ENV === "development") {
-    if (!global._mongoClientPromise) {
-      const client = getMongoClient(uri);
-      global._mongoClientPromise = client.connect();
-    }
-    return global._mongoClientPromise;
-  } else {
-    const client = new MongoClient(uri);
-    return client.connect();
+  if (!global._mongoClientPromise) {
+    const client = getMongoClient(uri);
+    global._mongoClientPromise = client.connect();
   }
+  return global._mongoClientPromise;
 }
 
 /**
