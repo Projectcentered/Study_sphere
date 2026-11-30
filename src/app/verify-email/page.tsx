@@ -30,7 +30,14 @@ function VerifyEmailContent() {
 
     setIsResending(true);
     try {
-      await sendVerificationEmail({ email: emailParam });
+      const res = await sendVerificationEmail({
+        email: emailParam,
+        callbackURL: "/onboarding",
+      });
+      if (res?.error) {
+        toast.error(res.error.message || "Failed to resend verification email.");
+        return;
+      }
       toast.success("Verification email resent!");
       setCooldown(60);
     } catch {

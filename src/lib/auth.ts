@@ -60,11 +60,12 @@ function createAuthInstance() {
             html,
             text,
           });
-        } catch {
+        } catch (err) {
           // Never log secrets or tokens
           console.error(
             "Failed to dispatch verification email to recipient:",
-            user.email
+            user.email,
+            err instanceof Error ? err.message : String(err)
           );
         }
       },

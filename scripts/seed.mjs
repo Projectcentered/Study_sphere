@@ -16,7 +16,7 @@ async function main() {
   console.log("Connecting to MongoDB for demo data seeding...");
   const client = new MongoClient(uri);
   await client.connect();
-  const db = client.db();
+  const db = client.db(process.env.MONGODB_DB_NAME || undefined);
 
   console.log("Cleaning up any existing demo records (isDemo: true)...");
   await Promise.all([
