@@ -76,7 +76,7 @@ function SignInForm() {
       }
 
       toast.success("Welcome back!");
-      router.push("/dashboard");
+      window.location.assign("/dashboard");
     } catch (err: unknown) {
       const msg =
         err instanceof Error ? err.message : "Failed to sign in.";
